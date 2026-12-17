@@ -1,104 +1,85 @@
+
+
 * {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-background: #080812;
-/* AuraMax Black & White Theme */
-body {
-  background: #ffffff !important;
-  color: #111111 !important;
-}
-
-header, nav, footer {
-  background: #000000 !important;
-  color: #ffffff !important;
-}
-
-h1, h2, h3, p, span, label {
-  color: inherit;
-}
-
-button, .btn {
-  background: #000000 !important;
-  color: #ffffff !important;
-  border: 1px solid #ffffff;
-}
-
-.product-card, .card {
-  background: #f5f5f5 !important;
-  color: #111111 !important;
-  border: 1px solid #dddddd;
-}color: white;
-font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #111111;
+  font-family: Arial, sans-serif;
 }
 
 nav {
-display: flex;
-justify-content: space-between;
-padding: 25px 8%;
-background: #11111d;
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 8%;
+  background: #000000;
 }
 
 nav h2 {
-color: #a855f7;
-letter-spacing: 3px;
+  color: #ffffff;
+  letter-spacing: 3px;
 }
 
 nav a {
-color: white;
-text-decoration: none;
-margin-left: 20px;
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 20px;
 }
 
 .hero {
-min-height: 85vh;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-text-align: center;
-gap: 22px;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+  background: #ffffff;
 }
 
 .tag {
-color: #a855f7;
-letter-spacing: 5px;
+  color: #555555;
+  letter-spacing: 5px;
 }
 
 .hero h1 {
-font-size: clamp(45px, 12vw, 90px);
-letter-spacing: 8px;
-color: #a855f7;
-text-shadow: 0 0 30px #9333ea;
+  font-size: clamp(45px, 12vw, 90px);
+  letter-spacing: 8px;
+  color: #000000;
 }
 
 .btn {
-padding: 14px 30px;
-background: #9333ea;
-border-radius: 8px;
-color: white;
-text-decoration: none;
+  padding: 14px 30px;
+  background: #000000;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  color: #ffffff;
+  text-decoration: none;
 }
 
 #about {
-text-align: center;
-padding: 90px 20px;
+  text-align: center;
+  padding: 90px 20px;
+  background: #f2f2f2;
 }
 
 #about h2 {
-color: #a855f7;
-margin-bottom: 20px;
+  color: #000000;
+  margin-bottom: 20px;
 }
 
 footer {
-background: #11111d;
-text-align: center;
-padding: 25px;
+  background: #000000;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px;
 }
+
