@@ -10,7 +10,32 @@ scroll-behavior: smooth;
 
 body {
 background: #080812;
-color: white;
+/* AuraMax Black & White Theme */
+body {
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+header, nav, footer {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+h1, h2, h3, p, span, label {
+  color: inherit;
+}
+
+button, .btn {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff;
+}
+
+.product-card, .card {
+  background: #f5f5f5 !important;
+  color: #111111 !important;
+  border: 1px solid #dddddd;
+}color: white;
 font-family: Arial, sans-serif;
 }
 
