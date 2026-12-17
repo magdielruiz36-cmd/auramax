@@ -1,37 +1,505 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURAMAX | Official</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURAMAX | Premium Sneakers</title>
+
+<style>
+:root {
+  --gold:#d4af37;
+  --black:#050505;
+  --panel:#111;
+  --muted:#aaa;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--black);
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+header {
+  height:70px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #333;
+  position:sticky;
+  top:0;
+  background:#050505;
+  z-index:10;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:var(--gold);
+}
+
+nav {display:flex;gap:20px}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+nav a:hover {color:var(--gold)}
+
+.hero {
+  min-height:570px;
+  padding:65px 7%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:30px;
+  background:
+    radial-gradient(ellipse at 80% 50%,#29220f,#050505 70%);
+  overflow:hidden;
+}
+
+.tag {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:12px;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-size:clamp(42px,7vw,78px);
+  line-height:1.05;
+  margin-bottom:20px;
+}
+
+.gold {color:var(--gold)}
+
+.hero p {
+  color:#bbb;
+  line-height:1.8;
+  max-width:430px;
+  margin-bottom:28px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#000;
+  padding:14px 24px;
+  border:0;
+  border-radius:3px;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+.btn:hover {background:#fff}
+
+.hero-gallery {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  transform:rotate(-3deg);
+}
+
+.hero-gallery img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border:1px solid #66521c;
+  border-radius:8px;
+  background:#151515;
+}
+
+.hero-gallery img:first-child {
+  grid-column:span 2;
+  height:240px;
+}
+
+.gallery-label {
+  grid-column:span 2;
+  text-align:center;
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+  margin-top:10px;
+}
+
+section {padding:65px 7%}
+
+.section-title {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.section-title h2 {
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.section-title p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+
+.product {
+  background:var(--panel);
+  border:1px solid #333;
+  padding:13px;
+  border-radius:5px;
+}
+
+.product img {
+  width:100%;
+  height:210px;
+  object-fit:contain;
+  background:#080808;
+  border-radius:3px;
+}
+
+.product h3 {
+  font-size:17px;
+  margin:15px 0 8px;
+}
+
+.desc {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.price {
+  color:var(--gold);
+  font-size:20px;
+  font-weight:bold;
+  margin:13px 0;
+}
+
+.size {
+  width:100%;
+  padding:11px;
+  background:#000;
+  color:white;
+  border:1px solid #555;
+  margin-bottom:12px;
+}
+
+.order {width:100%}
+
+.stock {
+  font-size:12px;
+  color:#80d99b;
+  margin-bottom:12px;
+}
+
+.out {color:#ff7777}
+
+.about,.contact {
+  text-align:center;
+  background:#111;
+}
+
+.about p {
+  max-width:650px;
+  margin:auto;
+  color:#bbb;
+  line-height:1.9;
+}
+
+.contact p {
+  color:#aaa;
+  margin:15px 0 25px;
+}
+
+footer {
+  padding:25px;
+  text-align:center;
+  border-top:1px solid #333;
+  color:#888;
+  font-size:12px;
+}
+
+#status {
+  text-align:center;
+  color:#aaa;
+  padding:20px;
+}
+
+@media(max-width:600px) {
+  header {padding:0 5%}
+  .logo {font-size:19px}
+  nav {gap:10px}
+  nav a {font-size:9px}
+  .hero {
+    grid-template-columns:1fr;
+    padding:55px 6%;
+    text-align:center;
+  }
+  .hero p {margin-left:auto;margin-right:auto}
+  .hero-gallery {margin:15px 5px}
+  .hero-gallery img {height:130px}
+  .hero-gallery img:first-child {height:190px}
+  section {padding:50px 5%}
+  .products {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .product {padding:9px}
+  .product img {height:140px}
+  .product h3 {font-size:14px}
+  .btn {padding:12px 15px;font-size:12px}
+}
+</style>
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<nav>
-<h2>AURAMAX</h2>
-<div>
-<a href="#home">Home</a>
-<a href="#about">About</a>
+<header>
+  <div class="logo">AURAMAX.</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#shop">SHOP</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+
+  <div>
+    <div class="tag">THE PREMIUM SNEAKER STORE</div>
+
+    <h1>
+      STEP INTO<br>
+      <span class="gold">STYLE.</span>
+    </h1>
+
+    <p>
+      Discover your next favourite pair.
+      Explore premium sneaker styles and
+      bring your everyday look to life with AuraMax.
+    </p>
+
+    <a class="btn" href="#shop">EXPLORE COLLECTION</a>
+  </div>
+
+  <div class="hero-gallery">
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85"
+         alt="Fashion campaign">
+
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=85"
+         alt="Sneaker collection">
+
+    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&q=85"
+         alt="Premium sneakers">
+
+    <div class="gallery-label">
+      WALK DIFFERENT · AURAMAX
+    </div>
+  </div>
+
 </div>
-</nav>
 
-<section id="home" class="hero">
-<p class="tag">WELCOME TO THE FUTURE</p>
-<h1>AURAMAX</h1>
-<p>Explore. Create. Innovate.</p>
-<a href="#about" class="btn">Explore Now</a>
+<section id="shop">
+  <div class="section-title">
+    <h2>OUR <span class="gold">COLLECTION</span></h2>
+    <p>Find your style. Find your pair.</p>
+  </div>
+
+  <div id="status">Loading our collection...</div>
+  <div class="products" id="products"></div>
 </section>
 
-<section id="about">
-<h2>About AURAMAX</h2>
-<p>A new digital experience starts here.</p>
+<section class="about" id="about">
+  <div class="section-title">
+    <h2>ABOUT <span class="gold">AURAMAX</span></h2>
+  </div>
+  <p>
+    AuraMax brings together modern sneaker style
+    and everyday comfort. Discover your next pair
+    with us and step into your own style.
+  </p>
 </section>
+
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2>LET'S <span class="gold">CONNECT</span></h2>
+    <p>Questions about products or orders?
+       Contact our store.</p>
+  </div>
+
+  <button class="btn" onclick="contactUs()">
+    CONTACT ON WHATSAPP
+  </button>
+</section>
+
+</main>
 
 <footer>
-© 2026 AURAMAX. All Rights Reserved.
+  <p>© <span id="year"></span> AURAMAX. All rights reserved.</p>
+  <p style="margin-top:8px">
+    PREMIUM SNEAKERS · INDIA
+  </p>
 </footer>
 
-<script src="script.js"></script>
+<script type="module">
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL =
+'https://jtpjdnuuqaolzridbshu.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_nIiHhtm0CMR2RXff_Tf9Tg_1Eq8LfNp';
+
+const WHATSAPP_NUMBER = '918078182849';
+
+const supabase = createClient(
+SUPABASE_URL,SUPABASE_KEY
+);
+
+const productsArea =
+document.getElementById('products');
+
+const statusArea =
+document.getElementById('status');
+
+function safe(value) {
+return String(value ?? '').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+function orderProduct(name,price,select) {
+const size=select.value;
+
+if(!size) {
+alert('Please select your shoe size.');
+return;
+}
+
+const message =
+`Hello AuraMax! I would like to order:
+Product: ${name}
+Price: ₹${price}
+Size: ${size}
+Please confirm availability and delivery details.`;
+
+window.open(
+'https://wa.me/'+WHATSAPP_NUMBER+
+'?text='+encodeURIComponent(message),
+'_blank'
+);
+}
+
+window.contactUs=function() {
+const message =
+'Hello AuraMax! I would like to know more about your sneakers.';
+
+window.open(
+'https://wa.me/'+WHATSAPP_NUMBER+
+'?text='+encodeURIComponent(message),
+'_blank'
+);
+};
+
+async function loadProducts() {
+
+const {data,error}=await supabase
+.from('products')
+.select('id,name,description,price,image_url,sizes,in_stock')
+.order('created_at',{ascending:false});
+
+if(error) {
+statusArea.textContent=
+'Could not load products. Please try again later.';
+console.error(error);
+return;
+}
+
+if(!data || data.length===0) {
+statusArea.textContent=
+'No products available yet.';
+return;
+}
+
+statusArea.textContent='';
+
+productsArea.innerHTML=data.map(p=>{
+
+const sizes=Array.isArray(p.sizes)?p.sizes:[];
+
+const sizeOptions=sizes.map(s=>
+`<option value="${safe(s)}">${safe(s)}</option>`
+).join('');
+
+const available=p.in_stock!==false;
+
+const image=p.image_url
+? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}" loading="lazy">`
+: `<div style="height:210px;display:grid;place-items:center;font-size:65px">👟</div>`;
+
+return `
+<article class="product">
+${image}
+<h3>${safe(p.name)}</h3>
+<p class="desc">${safe(p.description || 'Premium sneaker collection')}</p>
+<div class="price">₹${Number(p.price).toLocaleString('en-IN')}</div>
+<p class="stock ${available?'':'out'}">
+${available?'In Stock':'Out of Stock'}
+</p>
+${available?`
+<select class="size" aria-label="Select shoe size">
+<option value="">Select size</option>
+${sizeOptions}
+</select>
+<button class="btn order">ORDER ON WHATSAPP</button>
+`:''}
+</article>
+`;
+
+}).join('');
+
+productsArea.querySelectorAll('.order').forEach((button,index)=>{
+const p=data.filter(x=>x.in_stock!==false)[index];
+
+button.addEventListener('click',()=>{
+orderProduct(
+p.name,
+p.price,
+button.parentElement.querySelector('.size')
+);
+});
+});
+}
+
+document.getElementById('year').textContent=
+new Date().getFullYear();
+
+loadProducts();
+</script>
+
 </body>
 </html>
+
