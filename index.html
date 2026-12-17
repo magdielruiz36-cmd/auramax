@@ -1306,145 +1306,262 @@ nav.querySelectorAll('a').forEach(link=>{
 
 /* AURAMAX 3D SNEAKER ANIMATION */
 
+/* AURAMAX PREMIUM 3D SNEAKER */
+
 const container = document.getElementById('sneaker3d');
-console.log("AURAMAX 3D STARTED");
+
 if (container) {
-  const scene = new THREE.Scene();
+  try {
+    const scene = new THREE.Scene();
 
-  const camera = new THREE.PerspectiveCamera(
-    40,
-    container.clientWidth / container.clientHeight,
-    0.1,
-    100
-  );
-
-  camera.position.set(4, 2.5, 7);
-  camera.lookAt(0, 0.6, 0);
-
-  const renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    alpha: true
-  });
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-
-  container.innerHTML = '';
-  container.appendChild(renderer.domElement);
-
-  scene.add(new THREE.AmbientLight(0xffffff, 1.5));
-
-  const light = new THREE.PointLight(0xffc94a, 35);
-  light.position.set(2, 4, 4);
-  scene.add(light);
-
-  const shoe = new THREE.Group();
-  scene.add(shoe);
-
-  const gold = new THREE.MeshStandardMaterial({
-    color: 0xd4af37,
-    metalness: 0.65,
-    roughness: 0.3
-  });
-
-  const black = new THREE.MeshStandardMaterial({
-    color: 0x171717,
-    metalness: 0.35,
-    roughness: 0.38
-  });
-
-  const white = new THREE.MeshStandardMaterial({
-    color: 0xffffff
-  });
-
-  function makePart(points, depth, material) {
-    const shape = new THREE.Shape();
-    shape.moveTo(points[0][0], points[0][1]);
-
-    for (let i = 1; i < points.length; i++) {
-      shape.lineTo(points[i][0], points[i][1]);
-    }
-
-    shape.closePath();
-
-    const geometry = new THREE.ExtrudeGeometry(shape, {
-      depth: depth,
-      bevelEnabled: true,
-      bevelSegments: 3,
-      bevelSize: 0.06,
-      bevelThickness: 0.06
-    });
-
-    geometry.translate(0, 0, -depth / 2);
-    shoe.add(new THREE.Mesh(geometry, material));
-  }
-
-  makePart([
-    [-2.2,0.15],[-1.9,0.08],[-1.2,0.05],
-    [0.2,0.06],[1.6,0.08],[2.1,0.2],
-    [2.25,0.35],[2.1,0.43],[1.4,0.38],
-    [-1.5,0.4],[-2.1,0.34]
-  ], 0.95, gold);
-
-  makePart([
-    [-1.95,0.38],[-1.8,0.8],[-1.55,1.2],
-    [-1.05,1.38],[-0.55,1.25],[0.1,0.85],
-    [0.8,0.63],[1.65,0.55],[2.12,0.42],
-    [1.8,0.32],[-1.5,0.32]
-  ], 0.85, black);
-
-  const curve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-1.5,0.65,0.47),
-    new THREE.Vector3(-0.9,0.83,0.48),
-    new THREE.Vector3(-0.2,0.72,0.48),
-    new THREE.Vector3(0.5,0.5,0.48),
-    new THREE.Vector3(1.1,0.48,0.48)
-  ]);
-
-  shoe.add(new THREE.Mesh(
-    new THREE.TubeGeometry(curve, 50, 0.045, 8, false),
-    gold
-  ));
-
-  for (let i = 0; i < 5; i++) {
-    const lace = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.025,0.025,0.62,12),
-      white
+    const camera = new THREE.PerspectiveCamera(
+      35,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      100
     );
 
-    lace.position.set(-0.85+i*0.22,1.02-i*0.075,0.1);
-    lace.rotation.z = Math.PI/2.7;
-    shoe.add(lace);
+    camera.position.set(0, 2.5, 8);
+    camera.lookAt(0, 0.65, 0);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+
+    container.replaceChildren(renderer.domElement);
+    renderer.domElement.style.touchAction = 'pan-y';
+
+    const gold = new THREE.MeshStandardMaterial({
+      color: 0xd4af37,
+      metalness: 0.85,
+      roughness: 0.22
+    });
+
+    const black = new THREE.MeshPhysicalMaterial({
+      color: 0x111111,
+      metalness: 0.25,
+      roughness: 0.3,
+      clearcoat: 1
+    });
+
+    const white = new THREE.MeshStandardMaterial({
+      color: 0xe8e8e8,
+      roughness: 0.4
+    });
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+    const keyLight = new THREE.DirectionalLight(0xffe5a0, 3);
+    keyLight.position.set(4, 6, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0xffb52e, 55);
+    rimLight.position.set(-4, 3, -4);
+    scene.add(rimLight);
+
+    const shoe = new THREE.Group();
+    scene.add(shoe);
+
+    function makePart(points, depth, material) {
+      const shape = new THREE.Shape();
+      shape.moveTo(points[0][0], points[0][1]);
+
+      for (let i = 1; i < points.length; i++) {
+        shape.lineTo(points[i][0], points[i][1]);
+      }
+
+      shape.closePath();
+
+      const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelSegments: 5,
+        bevelSize: 0.07,
+        bevelThickness: 0.07
+      });
+
+      geometry.translate(0, 0, -depth / 2);
+      shoe.add(new THREE.Mesh(geometry, material));
+    }
+
+    // Golden sole
+    makePart([
+      [-2.2,0.15],[-1.9,0.08],[-1.2,0.05],
+      [0.2,0.06],[1.6,0.08],[2.1,0.2],
+      [2.25,0.35],[2.1,0.43],[1.4,0.38],
+      [-1.5,0.4],[-2.1,0.34]
+    ], 0.95, gold);
+
+    // Black upper body
+    makePart([
+      [-1.95,0.38],[-1.8,0.8],[-1.55,1.2],
+      [-1.05,1.38],[-0.55,1.25],[0.1,0.85],
+      [0.8,0.63],[1.65,0.55],[2.12,0.42],
+      [1.8,0.32],[-1.5,0.32]
+    ], 0.85, black);
+
+    // Gold side detail
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-1.5,0.65,0.47),
+      new THREE.Vector3(-0.9,0.83,0.48),
+      new THREE.Vector3(-0.2,0.72,0.48),
+      new THREE.Vector3(0.5,0.5,0.48),
+      new THREE.Vector3(1.1,0.48,0.48)
+    ]);
+
+    shoe.add(new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 60, 0.045, 8, false),
+      gold
+    ));
+
+    // Laces
+    for (let i = 0; i < 5; i++) {
+      const lace = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.025,0.025,0.62,12),
+        white
+      );
+
+      lace.position.set(-0.85+i*0.22,1.02-i*0.075,0.1);
+      lace.rotation.z = Math.PI/2.7;
+      shoe.add(lace);
+    }
+
+    shoe.rotation.z = -0.08;
+    shoe.scale.set(1.05,1.05,1.05);
+
+    // Display ring
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(2.5, 2.54, 100),
+      new THREE.MeshBasicMaterial({
+        color: 0xd4af37,
+        transparent: true,
+        opacity: 0.55,
+        side: THREE.DoubleSide
+      })
+    );
+
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = -0.15;
+    scene.add(ring);
+
+    // Responsive resizing
+    function resize() {
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      if (!width || !height) return;
+
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    }
+
+    resize();
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(container);
+
+    // Touch and mouse interaction
+    let dragging = false;
+    let lastX = 0;
+    let rotation = 0;
+    let velocity = 0.6;
+
+    const canvas = renderer.domElement;
+
+    canvas.addEventListener('pointerdown', (event) => {
+      dragging = true;
+      lastX = event.clientX;
+      velocity = 0;
+      canvas.setPointerCapture(event.pointerId);
+      canvas.style.cursor = 'grabbing';
+    });
+
+    canvas.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+
+      const difference = event.clientX - lastX;
+      rotation += difference * 0.012;
+      velocity = difference * 0.012 * 8;
+      lastX = event.clientX;
+    });
+
+    function stopDragging() {
+      dragging = false;
+      canvas.style.cursor = 'grab';
+    }
+
+    canvas.addEventListener('pointerup', stopDragging);
+    canvas.addEventListener('pointercancel', stopDragging);
+    canvas.style.cursor = 'grab';
+
+    // Continuous 360-degree rotation
+    let previousTime = 0;
+    let animationId = 0;
+    let visible = true;
+
+    function animate(time) {
+      animationId = requestAnimationFrame(animate);
+
+      const delta = previousTime
+        ? Math.min((time - previousTime) / 1000, 0.05)
+        : 0;
+
+      previousTime = time;
+
+      if (!dragging) {
+        rotation += velocity * delta;
+        velocity += (0.6 - velocity) * Math.min(1, delta * 1.5);
+      }
+
+      shoe.rotation.y = rotation;
+      shoe.position.y = Math.sin(time * 0.0015) * 0.07;
+
+      renderer.render(scene, camera);
+    }
+
+    function startAnimation() {
+      if (!animationId && visible) {
+        previousTime = 0;
+        animationId = requestAnimationFrame(animate);
+      }
+    }
+
+    function stopAnimation() {
+      cancelAnimationFrame(animationId);
+      animationId = 0;
+    }
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) startAnimation();
+      else stopAnimation();
+    });
+
+    visibilityObserver.observe(container);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAnimation();
+      else startAnimation();
+    });
+
+    startAnimation();
+
+    console.log('AURAMAX 3D READY');
+
+  } catch (error) {
+    console.error('AURAMAX 3D ERROR:', error);
+    container.innerHTML =
+      '<div class="loading-3d">3D VIEW NOT AVAILABLE</div>';
   }
-
-  shoe.rotation.z = -0.08;
-  shoe.scale.set(1.05,1.05,1.05);
-
-  const clock = new THREE.Clock();
-
-  function animate() {
-    requestAnimationFrame(animate);
-
-    const t = clock.getElapsedTime();
-
-    shoe.rotation.y = Math.sin(t*0.45)*0.9;
-    shoe.position.y = Math.sin(t*1.5)*0.08;
-
-    renderer.render(scene,camera);
-  }
-
-  animate();
-
-  const observer = new ResizeObserver(() => {
-    camera.aspect = container.clientWidth/container.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(container.clientWidth,container.clientHeight);
-  });
-
-  observer.observe(container);
 }
+
 </script>
 
 
