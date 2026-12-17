@@ -869,6 +869,41 @@ footer .links a:hover {
     opacity:1;
     transform:none;
   }
+/* AURAMAX LIQUID GOLD ANIMATION */
+@keyframes liquidGold {
+  0% {
+    background-position: 200% center;
+    filter: drop-shadow(0 0 2px #b8860b);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px #ffd700);
+  }
+  100% {
+    background-position: -200% center;
+    filter: drop-shadow(0 0 5px #d4af37);
+  }
+}
+
+nav span,
+.logo,
+.brand,
+header .gold {
+  background: linear-gradient(
+    110deg,
+    #8a5b00,
+    #ffd700,
+    #fff4b0,
+    #d4af37,
+    #fff,
+    #a66b00,
+    #ffd700
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: liquidGold 4s linear infinite;
+}
 }
 </style>
 </head>
