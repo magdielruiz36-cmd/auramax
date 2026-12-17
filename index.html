@@ -4,124 +4,894 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AURAMAX | Premium Sneaker Store</title>
 <meta name="theme-color" content="#090909">
+
+<title>AURAMAX | Premium Sneaker Store</title>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--gold:#d5b46a;--bg:#090909;--panel:#141414;--white:#f6f3eb;--muted:#999}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
-a{text-decoration:none;color:inherit}
-button{font:inherit;cursor:pointer}
-header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#090909ed;position:sticky;top:0;z-index:20;border-bottom:1px solid #302819;backdrop-filter:blur(15px)}
-.logo{font-size:25px;letter-spacing:4px;font-weight:800;color:var(--gold)}
-.logo span{color:white}
-nav{display:flex;gap:27px}
-nav a{font-size:11px;letter-spacing:1.5px;color:#ddd}
-nav a:hover{color:var(--gold)}
-.menu{display:none;background:none;border:0;color:white;font-size:25px}
-.btn{display:inline-block;background:var(--gold);color:#080808;padding:15px 25px;font-size:11px;font-weight:800;letter-spacing:1.5px;border:1px solid var(--gold);transition:.3s}
-.btn:hover{background:white;border-color:white;transform:translateY(-3px)}
-.outline{background:transparent;color:white;border-color:#777}
-.hero{min-height:650px;padding:80px 8%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;background:radial-gradient(ellipse at 75% 50%,#59421b 0%,transparent 38%),linear-gradient(120deg,#090909,#19150e)}
-.kicker{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:700}
-.hero h1{font-size:clamp(55px,8vw,100px);line-height:.95;letter-spacing:-5px;margin:25px 0}
-.hero h1 span{font-family:'Playfair Display',serif;color:var(--gold)}
-.hero p{color:#aaa;line-height:1.9;max-width:430px;font-size:14px}
-.actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.hero-image{height:440px;display:grid;place-items:center}
-.hero-image img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 25px 25px #000);animation:float 4s infinite ease-in-out}
-@keyframes float{50%{transform:translateY(-13px)}}
-.marquee{padding:20px 5%;display:flex;justify-content:space-around;gap:15px;flex-wrap:wrap;border-block:1px solid #332b1b;color:var(--gold);font-size:10px;letter-spacing:3px}
-section{scroll-margin-top:75px}
-.section{padding:90px 7%}
-.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px;gap:20px}
-.heading h2{font-size:clamp(30px,5vw,48px);margin-top:12px;letter-spacing:-1px}
-.heading p{color:var(--muted);font-size:13px}
-.gold{color:var(--gold)}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.category{height:230px;position:relative;overflow:hidden;display:flex;align-items:end;padding:20px;border:1px solid #302819;background:#17130c}
-.category img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;opacity:.48;transition:.5s}
-.category:hover img{transform:scale(1.1);opacity:.7}
-.category h3{position:relative;font-size:20px;letter-spacing:2px}
-.shop{background:#101010}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
-#search{flex:1;min-width:180px;padding:14px;background:#191919;border:1px solid #444;color:white}
-.filter{background:#191919;color:white;border:1px solid #444;padding:12px 17px;font-size:11px}
-.filter.active,.filter:hover{background:var(--gold);color:black;border-color:var(--gold)}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.product{padding:13px;background:#171717;border:1px solid #292929;transition:.3s}
-.product:hover{transform:translateY(-6px);border-color:var(--gold)}
-.product img{width:100%;height:250px;object-fit:contain;background:#101010}
-.product h3{font-size:16px;margin:15px 0 7px}
-.desc{font-size:12px;color:#999;min-height:30px;line-height:1.6}
-.price{font-size:21px;color:var(--gold);font-weight:800;margin:12px 0}
-.stock{font-size:11px;color:#7bd99a;margin-bottom:12px}
-.outstock{color:#ff7777}
-.size{width:100%;padding:12px;background:#090909;color:white;border:1px solid #444;margin-bottom:12px}
-.order{width:100%;text-align:center}
-.empty{padding:35px;text-align:center;color:#aaa;grid-column:1/-1}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;background:#111}
-.about img{width:100%;height:400px;object-fit:cover;filter:brightness(.75)}
-.about h2{font-size:clamp(35px,5vw,55px);margin:18px 0}
-.about p{font-size:14px;color:#aaa;line-height:2;margin-bottom:25px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.feature{background:#151515;border:1px solid #302819;padding:30px 20px;text-align:center}
-.feature .symbol{font-size:30px;color:var(--gold)}
-.feature h3{margin:15px 0 8px;font-size:16px}
-.feature p{color:#999;font-size:12px;line-height:1.7}
-.banner{margin:0 7% 80px;padding:70px 25px;text-align:center;background:linear-gradient(120deg,#382a12,#111 70%);border:1px solid #69532b}
-.banner h2{font-size:clamp(30px,5vw,48px);margin:18px 0}
-.banner p{color:#bbb;margin-bottom:25px}
-.contact{text-align:center;background:#101010}
-.contact h2{font-size:42px;margin:17px 0}
-.contact p{color:#aaa;margin-bottom:25px}
-footer{padding:45px 7%;text-align:center;border-top:1px solid #302819;color:#888;font-size:12px;line-height:2}
-footer strong{font-size:23px;letter-spacing:4px;color:var(--gold)}
-footer .links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:18px}
-@media(max-width:800px){
-nav{gap:13px}.hero{grid-template-columns:1fr;text-align:center}.hero p{margin:auto}.actions{justify-content:center}.hero-image{height:330px}
-.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}
-.about{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}
+:root {
+  --gold:#d5b46a;
+  --bg:#090909;
+  --panel:#141414;
+  --white:#f6f3eb;
+  --muted:#999;
 }
-@media(max-width:560px){
-header{height:65px;padding:0 5%}.logo{font-size:20px}
-.menu{display:block}nav{display:none;position:absolute;top:65px;left:0;width:100%;padding:25px;background:#111;flex-direction:column}
-nav.open{display:flex}
-.hero{padding:65px 6%}.hero h1{letter-spacing:-3px}.hero-image{height:260px}
-.section{padding:65px 5%}.heading{display:block}.heading p{margin-top:10px}
-.category{height:150px;padding:13px}.category h3{font-size:15px}
-.products{gap:10px}.product{padding:8px}.product img{height:140px}
-.product h3{font-size:13px}.price{font-size:17px}.desc{font-size:11px}
-.filter{padding:10px}.about{padding:65px 6%}.about img{height:270px}
-.features{grid-template-columns:1fr}.banner{margin:0 5% 55px;padding:45px 15px}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:80px;
+}
+
 body {
+  background-color:var(--bg);
   background-image:
-    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.72)),
+    linear-gradient(rgba(0,0,0,.60),rgba(0,0,0,.78)),
     url("https://jtpjdnuuqaolzridbshu.supabase.co/storage/v1/object/public/product-images/vibrant-anime-kicks-stockcake.jpg");
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-color: #080808;
+  background-position:center;
+  background-size:cover;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+/* INTRO SCREEN */
+
+.intro {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#050505;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  animation:introExit 1s ease 1.7s forwards;
+}
+
+.intro-logo {
+  font-size:clamp(35px,9vw,65px);
+  letter-spacing:10px;
+  font-weight:800;
+  color:var(--gold);
+  animation:logoReveal 1.2s ease both;
+}
+
+.intro-logo span {
+  color:white;
+}
+
+.intro-line {
+  width:0;
+  height:2px;
+  background:var(--gold);
+  margin-top:20px;
+  animation:lineGrow 1s ease .3s forwards;
+}
+
+.intro p {
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:5px;
+  margin-top:20px;
+  animation:fadeIn 1s ease .5s both;
+}
+
+@keyframes logoReveal {
+  from {opacity:0;transform:translateY(30px);letter-spacing:20px}
+  to {opacity:1;transform:translateY(0);letter-spacing:10px}
+}
+
+@keyframes lineGrow {
+  to {width:180px}
+}
+
+@keyframes introExit {
+  to {opacity:0;visibility:hidden;pointer-events:none}
+}
+
+@keyframes fadeIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+
+/* PARTICLES */
+
+#particles {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.particle {
+  position:absolute;
+  bottom:-15px;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 10px var(--gold);
+  animation:particleRise linear infinite;
+  opacity:0;
+}
+
+@keyframes particleRise {
+  0% {transform:translateY(0) scale(.5);opacity:0}
+  20% {opacity:.7}
+  80% {opacity:.4}
+  100% {transform:translateY(-110vh) scale(1.5);opacity:0}
+}
+
+/* HEADER */
+
+header {
+  height:75px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#090909ed;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid #302819;
+  backdrop-filter:blur(15px);
+}
+
+.logo {
+  font-size:25px;
+  letter-spacing:4px;
+  font-weight:800;
+  color:var(--gold);
+}
+
+.logo span {
+  color:white;
+}
+
+nav {
+  display:flex;
+  gap:27px;
+}
+
+nav a {
+  font-size:11px;
+  letter-spacing:1.5px;
+  color:#ddd;
+  transition:.3s;
+}
+
+nav a:hover {
+  color:var(--gold);
+  text-shadow:0 0 12px var(--gold);
+}
+
+.menu {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+}
+
+/* BUTTONS */
+
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#080808;
+  padding:15px 25px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  border:1px solid var(--gold);
+  transition:.35s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,#ffffff90,transparent);
+  transform:skewX(-25deg);
+  transition:.6s;
+}
+
+.btn:hover::before {
+  left:150%;
+}
+
+.btn:hover {
+  background:white;
+  border-color:white;
+  transform:translateY(-4px);
+  box-shadow:0 0 25px #d5b46a70;
+}
+
+.outline {
+  background:transparent;
+  color:white;
+  border-color:#777;
+}
+
+/* HERO */
 
 .hero {
-  background: transparent !important;
+  min-height:650px;
+  padding:80px 8%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:30px;
+  background:radial-gradient(ellipse at 75% 50%,#59421b70 0%,transparent 45%);
+  position:relative;
+  z-index:1;
 }
 
-@media(max-width:768px) {
-  body {
-    background-attachment: scroll;
+.kicker {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:4px;
+  font-weight:700;
+}
+
+.hero h1 {
+  font-size:clamp(55px,8vw,100px);
+  line-height:.95;
+  letter-spacing:-5px;
+  margin:25px 0;
+  animation:heroText 1s ease both;
+}
+
+.hero h1 span {
+  font-family:'Playfair Display',serif;
+  color:var(--gold);
+  text-shadow:0 0 35px #d5b46a40;
+}
+
+.hero p {
+  color:#aaa;
+  line-height:1.9;
+  max-width:430px;
+  font-size:14px;
+  animation:fadeIn 1.5s ease both;
+}
+
+.actions {
+  display:flex;
+  gap:14px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+
+.hero-image {
+  height:440px;
+  display:grid;
+  place-items:center;
+  perspective:1000px;
+}
+
+.hero-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 25px 25px #000);
+  animation:float 4s infinite ease-in-out;
+  transition:.5s;
+}
+
+.hero-image img:hover {
+  transform:scale(1.08) rotate(-5deg);
+  filter:drop-shadow(0 25px 35px #d5b46a55);
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0) rotate(-2deg)}
+  50% {transform:translateY(-18px) rotate(2deg)}
+}
+
+@keyframes heroText {
+  from {opacity:0;transform:translateX(-40px)}
+  to {opacity:1;transform:translateX(0)}
+}
+
+/* MARQUEE */
+
+.marquee {
+  padding:20px 5%;
+  display:flex;
+  justify-content:space-around;
+  gap:25px;
+  flex-wrap:wrap;
+  border-block:1px solid #332b1b;
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:3px;
+  position:relative;
+  z-index:1;
+  overflow:hidden;
+}
+
+.marquee span {
+  animation:marqueeGlow 3s infinite alternate;
+}
+
+@keyframes marqueeGlow {
+  from {text-shadow:0 0 0 transparent}
+  to {text-shadow:0 0 15px var(--gold)}
+}
+
+/* SECTIONS */
+
+section {
+  scroll-margin-top:75px;
+  position:relative;
+  z-index:1;
+}
+
+.section {
+  padding:90px 7%;
+}
+
+.heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:35px;
+  gap:20px;
+}
+
+.heading h2 {
+  font-size:clamp(30px,5vw,48px);
+  margin-top:12px;
+  letter-spacing:-1px;
+}
+
+.heading p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.gold {
+  color:var(--gold);
+}
+
+/* REVEAL ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* CATEGORIES */
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.category {
+  height:230px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:end;
+  padding:20px;
+  border:1px solid #302819;
+  background:#17130c;
+  transition:.4s;
+}
+
+.category img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  object-fit:cover;
+  opacity:.48;
+  transition:.6s;
+}
+
+.category:hover img {
+  transform:scale(1.13);
+  opacity:.8;
+}
+
+.category:hover {
+  border-color:var(--gold);
+  box-shadow:0 0 25px #d5b46a25;
+}
+
+.category h3 {
+  position:relative;
+  font-size:20px;
+  letter-spacing:2px;
+  text-shadow:0 2px 10px black;
+}
+
+/* SHOP */
+
+.shop {
+  background:#101010ed;
+}
+
+.tools {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+
+#search {
+  flex:1;
+  min-width:180px;
+  padding:14px;
+  background:#191919;
+  border:1px solid #444;
+  color:white;
+  outline:none;
+  transition:.3s;
+}
+
+#search:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 12px #d5b46a30;
+}
+
+.filter {
+  background:#191919;
+  color:white;
+  border:1px solid #444;
+  padding:12px 17px;
+  font-size:11px;
+  transition:.3s;
+}
+
+.filter.active,.filter:hover {
+  background:var(--gold);
+  color:black;
+  border-color:var(--gold);
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.product {
+  padding:13px;
+  background:#171717;
+  border:1px solid #292929;
+  transition:.4s;
+  animation:productEnter .7s ease both;
+  animation-delay:var(--delay,0s);
+  position:relative;
+  overflow:hidden;
+}
+
+@keyframes productEnter {
+  from {opacity:0;transform:translateY(35px) scale(.96)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+.product::after {
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:70%;
+  height:1px;
+  background:var(--gold);
+  transition:.6s;
+}
+
+.product:hover::after {
+  left:100%;
+}
+
+.product:hover {
+  transform:translateY(-8px);
+  border-color:var(--gold);
+  box-shadow:0 12px 30px #0009,0 0 18px #d5b46a20;
+}
+
+.product img {
+  width:100%;
+  height:250px;
+  object-fit:contain;
+  background:#101010;
+  transition:.5s;
+}
+
+.product:hover img {
+  transform:scale(1.06);
+}
+
+.product h3 {
+  font-size:16px;
+  margin:15px 0 7px;
+}
+
+.desc {
+  font-size:12px;
+  color:#999;
+  min-height:30px;
+  line-height:1.6;
+}
+
+.price {
+  font-size:21px;
+  color:var(--gold);
+  font-weight:800;
+  margin:12px 0;
+}
+
+.stock {
+  font-size:11px;
+  color:#7bd99a;
+  margin-bottom:12px;
+}
+
+.outstock {
+  color:#ff7777;
+}
+
+.size {
+  width:100%;
+  padding:12px;
+  background:#090909;
+  color:white;
+  border:1px solid #444;
+  margin-bottom:12px;
+}
+
+.size:focus {
+  border-color:var(--gold);
+}
+
+.order {
+  width:100%;
+  text-align:center;
+}
+
+.empty {
+  padding:35px;
+  text-align:center;
+  color:#aaa;
+  grid-column:1/-1;
+}
+
+/* ABOUT */
+
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+  background:#111e;
+}
+
+.about img {
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  filter:brightness(.75);
+  transition:.5s;
+}
+
+.about img:hover {
+  filter:brightness(1);
+  transform:scale(1.02);
+}
+
+.about h2 {
+  font-size:clamp(35px,5vw,55px);
+  margin:18px 0;
+}
+
+.about p {
+  font-size:14px;
+  color:#aaa;
+  line-height:2;
+  margin-bottom:25px;
+}
+
+/* FEATURES */
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.feature {
+  background:#151515ee;
+  border:1px solid #302819;
+  padding:30px 20px;
+  text-align:center;
+  transition:.4s;
+}
+
+.feature:hover {
+  transform:translateY(-9px);
+  border-color:var(--gold);
+  box-shadow:0 0 20px #d5b46a20;
+}
+
+.feature .symbol {
+  font-size:30px;
+  color:var(--gold);
+  animation:symbolPulse 3s infinite;
+}
+
+@keyframes symbolPulse {
+  50% {text-shadow:0 0 18px var(--gold)}
+}
+
+.feature h3 {
+  margin:15px 0 8px;
+  font-size:16px;
+}
+
+.feature p {
+  color:#999;
+  font-size:12px;
+  line-height:1.7;
+}
+
+/* BANNER */
+
+.banner {
+  margin:0 7% 80px;
+  padding:70px 25px;
+  text-align:center;
+  background:linear-gradient(120deg,#382a12,#111 70%);
+  border:1px solid #69532b;
+  position:relative;
+  overflow:hidden;
+}
+
+.banner::before {
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:linear-gradient(110deg,transparent,#ffffff08,transparent);
+  animation:bannerLight 6s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes bannerLight {
+  from {transform:translateX(-50%)}
+  to {transform:translateX(50%)}
+}
+
+.banner h2 {
+  font-size:clamp(30px,5vw,48px);
+  margin:18px 0;
+}
+
+.banner p {
+  color:#bbb;
+  margin-bottom:25px;
+}
+
+/* CONTACT */
+
+.contact {
+  text-align:center;
+  background:#101010ed;
+}
+
+.contact h2 {
+  font-size:42px;
+  margin:17px 0;
+}
+
+.contact p {
+  color:#aaa;
+  margin-bottom:25px;
+}
+
+/* FOOTER */
+
+footer {
+  padding:45px 7%;
+  text-align:center;
+  border-top:1px solid #302819;
+  color:#888;
+  font-size:12px;
+  line-height:2;
+  background:#090909ee;
+  position:relative;
+  z-index:1;
+}
+
+footer strong {
+  font-size:23px;
+  letter-spacing:4px;
+  color:var(--gold);
+}
+
+footer .links {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin:18px;
+}
+
+footer .links a:hover {
+  color:var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+  nav {gap:13px}
+
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .hero p {margin:auto}
+
+  .actions {justify-content:center}
+
+  .hero-image {height:330px}
+
+  .categories {grid-template-columns:repeat(2,1fr)}
+
+  .products {grid-template-columns:repeat(2,1fr)}
+
+  .about {grid-template-columns:1fr}
+
+  .features {grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:560px) {
+  body {background-attachment:scroll}
+
+  header {
+    height:65px;
+    padding:0 5%;
+  }
+
+  .logo {font-size:20px}
+
+  .menu {display:block}
+
+  nav {
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:#111;
+    flex-direction:column;
+  }
+
+  nav.open {display:flex}
+
+  .hero {padding:65px 6%}
+
+  .hero h1 {letter-spacing:-3px}
+
+  .hero-image {height:260px}
+
+  .section {padding:65px 5%}
+
+  .heading {display:block}
+
+  .heading p {margin-top:10px}
+
+  .category {
+    height:150px;
+    padding:13px;
+  }
+
+  .category h3 {font-size:15px}
+
+  .products {gap:10px}
+
+  .product {padding:8px}
+
+  .product img {height:140px}
+
+  .product h3 {font-size:13px}
+
+  .price {font-size:17px}
+
+  .desc {font-size:11px}
+
+  .filter {padding:10px}
+
+  .about {padding:65px 6%}
+
+  .about img {height:270px}
+
+  .features {grid-template-columns:1fr}
+
+  .banner {
+    margin:0 5% 55px;
+    padding:45px 15px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
   }
 }
 </style>
 </head>
+
 <body>
+
+<!-- INTRO -->
+
+<div class="intro" id="intro">
+  <div class="intro-logo">AURA<span>MAX.</span></div>
+  <div class="intro-line"></div>
+  <p>THE ART OF SNEAKER CULTURE</p>
+</div>
+
+<!-- PARTICLES -->
+
+<div id="particles" aria-hidden="true"></div>
+
+<!-- HEADER -->
+
 <header>
 <a href="#home" class="logo">AURA<span>MAX.</span></a>
+
 <nav id="nav">
 <a href="#home">HOME</a>
 <a href="#collections">COLLECTIONS</a>
@@ -129,190 +899,273 @@ body {
 <a href="#about">ABOUT US</a>
 <a href="#contact">CONTACT</a>
 </nav>
-<button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+
+<button class="menu" id="menuButton" aria-label="Toggle navigation">☰</button>
 </header>
 
 <main>
+
+<!-- HERO -->
+
 <section class="hero" id="home">
+
 <div>
 <div class="kicker">THE ART OF SNEAKER CULTURE</div>
+
 <h1>OWN YOUR<br><span>STYLE.</span></h1>
+
 <p>More than just sneakers. A statement of individuality. Discover standout styles and take every step with confidence.</p>
+
 <div class="actions">
 <a href="#shop" class="btn">EXPLORE COLLECTION ↗</a>
 <a href="#about" class="btn outline">OUR STORY</a>
 </div>
 </div>
+
 <div class="hero-image">
 <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000&q=90" alt="Featured sneaker">
 </div>
+
 </section>
+
+<!-- MARQUEE -->
 
 <div class="marquee">
-<span>✦ PREMIUM STYLE</span><span>✦ EVERYDAY COMFORT</span><span>✦ YOUR NEXT STEP</span><span>✦ AURAMAX INDIA</span>
+<span>✦ PREMIUM STYLE</span>
+<span>✦ EVERYDAY COMFORT</span>
+<span>✦ YOUR NEXT STEP</span>
+<span>✦ AURAMAX INDIA</span>
 </div>
 
-<section class="section" id="collections">
+<!-- COLLECTIONS -->
+
+<section class="section reveal" id="collections">
+
 <div class="heading">
-<div><div class="kicker">FIND YOUR ENERGY</div><h2>EXPLORE <span class="gold">COLLECTIONS</span></h2></div>
+<div>
+<div class="kicker">FIND YOUR ENERGY</div>
+<h2>EXPLORE <span class="gold">COLLECTIONS</span></h2>
+</div>
 <p>Different styles. One identity.</p>
 </div>
+
 <div class="categories">
-<a class="category" href="#shop" onclick="setFilter('nike')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt=""><h3>NIKE ↗</h3></a>
-<a class="category" href="#shop" onclick="setFilter('adidas')"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500" alt=""><h3>ADIDAS ↗</h3></a>
-<a class="category" href="#shop" onclick="setFilter('puma')"><img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500" alt=""><h3>PUMA ↗</h3></a>
-<a class="category" href="#shop" onclick="setFilter('jordan')"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500" alt=""><h3>JORDAN ↗</h3></a>
+
+<a class="category" href="#shop" onclick="setFilter('nike')">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="">
+<h3>NIKE ↗</h3>
+</a>
+
+<a class="category" href="#shop" onclick="setFilter('adidas')">
+<img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500" alt="">
+<h3>ADIDAS ↗</h3>
+</a>
+
+<a class="category" href="#shop" onclick="setFilter('puma')">
+<img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500" alt="">
+<h3>PUMA ↗</h3>
+</a>
+
+<a class="category" href="#shop" onclick="setFilter('jordan')">
+<img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500" alt="">
+<h3>JORDAN ↗</h3>
+</a>
+
 </div>
 </section>
 
-<section class="section shop" id="shop">
+<!-- SHOP -->
+
+<section class="section shop reveal" id="shop">
+
 <div class="heading">
-<div><div class="kicker">THE LATEST SELECTION</div><h2>THE <span class="gold">COLLECTION.</span></h2></div>
+<div>
+<div class="kicker">THE LATEST SELECTION</div>
+<h2>THE <span class="gold">COLLECTION.</span></h2>
+</div>
 <p>Find the pair that speaks to you.</p>
 </div>
+
 <div class="tools">
-<input id="search" type="search" placeholder="Search sneakers..." oninput="renderProducts()">
+
+<input id="search" type="search" placeholder="Search sneakers...">
+
 <button class="filter active" data-filter="all" onclick="setFilter('all')">ALL</button>
 <button class="filter" data-filter="nike" onclick="setFilter('nike')">NIKE</button>
 <button class="filter" data-filter="adidas" onclick="setFilter('adidas')">ADIDAS</button>
 <button class="filter" data-filter="puma" onclick="setFilter('puma')">PUMA</button>
 <button class="filter" data-filter="jordan" onclick="setFilter('jordan')">JORDAN</button>
+
 </div>
-<div id="status" style="color:#aaa;padding:15px 0">Loading sneakers...</div>
+
+<div id="status" style="color:#aaa;padding:15px 0">
+Loading sneakers...
+</div>
+
 <div class="products" id="products"></div>
+
 </section>
 
-<section class="section about" id="about">
-<div><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85" alt="Sneaker lifestyle"></div>
+<!-- ABOUT -->
+
+<section class="section about reveal" id="about">
+
+<div>
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85" alt="Sneaker lifestyle">
+</div>
+
 <div>
 <div class="kicker">THE STORY OF AURAMAX</div>
+
 <h2>NOT JUST SHOES.<br><span class="gold">YOUR IDENTITY.</span></h2>
+
 <p>AuraMax is built for people who see sneakers as more than footwear. We believe every pair tells a story, every style makes a statement, and every step is an opportunity to express yourself.</p>
+
 <p>Discover your favourite styles and find the pair that feels like you.</p>
+
 <a href="#shop" class="btn">DISCOVER YOUR PAIR ↗</a>
 </div>
+
 </section>
 
-<section class="section">
-<div class="heading"><div><div class="kicker">THE AURAMAX EXPERIENCE</div><h2>WHY <span class="gold">AURAMAX?</span></h2></div></div>
+<!-- FEATURES -->
+
+<section class="section reveal">
+
+<div class="heading">
+<div>
+<div class="kicker">THE AURAMAX EXPERIENCE</div>
+<h2>WHY <span class="gold">AURAMAX?</span></h2>
+</div>
+</div>
+
 <div class="features">
-<div class="feature"><div class="symbol">✦</div><h3>CURATED STYLE</h3><p>Explore a selection of sneaker styles for your everyday look.</p></div>
-<div class="feature"><div class="symbol">◇</div><h3>COMFORT FIRST</h3><p>Find styles designed around your everyday comfort.</p></div>
-<div class="feature"><div class="symbol">↗</div><h3>EASY ORDERING</h3><p>Contact us directly through WhatsApp to place your order.</p></div>
+
+<div class="feature">
+<div class="symbol">✦</div>
+<h3>CURATED STYLE</h3>
+<p>Explore a selection of sneaker styles for your everyday look.</p>
+</div>
+
+<div class="feature">
+<div class="symbol">◇</div>
+<h3>COMFORT FIRST</h3>
+<p>Find styles designed around your everyday comfort.</p>
+</div>
+
+<div class="feature">
+<div class="symbol">↗</div>
+<h3>EASY ORDERING</h3>
+<p>Contact us directly through WhatsApp to place your order.</p>
+</div>
+
 </div>
 </section>
 
-<div class="banner">
+<!-- BANNER -->
+
+<div class="banner reveal">
+
 <div class="kicker">YOUR NEXT FAVOURITE PAIR IS HERE</div>
+
 <h2>MAKE EVERY STEP <span class="gold">COUNT.</span></h2>
+
 <p>Explore the collection and find your next favourite sneakers.</p>
+
 <a href="#shop" class="btn">SHOP COLLECTION ↗</a>
+
 </div>
 
-<section class="section contact" id="contact">
+<!-- CONTACT -->
+
+<section class="section contact reveal" id="contact">
+
 <div class="kicker">WE ARE HERE FOR YOU</div>
+
 <h2>LET'S <span class="gold">CONNECT.</span></h2>
+
 <p>Have questions? Talk to AuraMax directly.</p>
+
 <button class="btn" onclick="contactUs()">CHAT ON WHATSAPP ↗</button>
+
 </section>
+
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
 <strong>AURAMAX.</strong>
+
 <div class="links">
-<a href="#home">HOME</a><a href="#collections">COLLECTIONS</a><a href="#shop">SHOP</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+<a href="#home">HOME</a>
+<a href="#collections">COLLECTIONS</a>
+<a href="#shop">SHOP</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
 </div>
+
 <p>PREMIUM SNEAKERS · INDIA</p>
+
 <p>© <span id="year"></span> AURAMAX. ALL RIGHTS RESERVED.</p>
+
 </footer>
 
+<!-- SUPABASE + WEBSITE JAVASCRIPT -->
+
 <script type="module">
+
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SUPABASE_URL='https://jtpjdnuuqaolzridbshu.supabase.co';
+
 const SUPABASE_KEY='sb_publishable_nIiHhtm0CMR2RXff_Tf9Tg_1Eq8LfNp';
+
 const WHATSAPP_NUMBER='918078182849';
 
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const productsArea=document.getElementById('products');
 const statusArea=document.getElementById('status');
+
 let allProducts=[];
 let activeFilter='all';
 
-function safe(value){
-return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* SAFE TEXT */
+
+function safe(value) {
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
 }
 
-window.contactUs=function(){
-const message='Hello AuraMax! I would like to know more about your sneakers.';
-window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank');
-};
+/* INTRO */
 
-window.setFilter=function(filter){
-activeFilter=filter;
-document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
-renderProducts();
-};
-
-window.renderProducts=function(){
-const query=document.getElementById('search').value.trim().toLowerCase();
-const filtered=allProducts.filter(p=>{
-const matchesSearch=(p.name+' '+(p.description||'')).toLowerCase().includes(query);
-const matchesCategory=activeFilter==='all'||p.name.toLowerCase().includes(activeFilter);
-return matchesSearch&&matchesCategory;
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('intro')?.remove();
+  },2800);
 });
 
-if(!filtered.length){
-productsArea.innerHTML='<div class="empty">No sneakers found. Try another search.</div>';
-return;
-}
+/* MOBILE MENU */
 
-productsArea.innerHTML=filtered.map((p,index)=>{
-const sizes=Array.isArray(p.sizes)?p.sizes:[];
-const options=sizes.map(s=>`<option value="${safe(s)}">${safe(s)}</option>`).join('');
-const available=p.in_stock!==false;
-const image=p.image_url?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}" loading="lazy">`:`<div style="height:250px;display:grid;place-items:center;font-size:65px">👟</div>`;
+const nav=document.getElementById('nav');
 
-return `<article class="product">
-${image}
-<h3>${safe(p.name)}</h3>
-<p class="desc">${safe(p.description||'Premium sneaker collection')}</p>
-<div class="price">₹${Number(p.price).toLocaleString('en-IN')}</div>
-<p class="stock ${available?'':'outstock'}">${available?'● IN STOCK':'● OUT OF STOCK'}</p>
-${available?`<select class="size"><option value="">SELECT SIZE</option>${options}</select><button class="btn order" data-index="${index}">ORDER ON WHATSAPP ↗</button>`:''}
-</article>`;
-}).join('');
-
-productsArea.querySelectorAll('.order').forEach(button=>{
-const p=filtered[Number(button.dataset.index)];
-button.addEventListener('click',()=>{
-const size=button.parentElement.querySelector('.size').value;
-if(!size){alert('Please select your shoe size.');return;}
-const message=`Hello AuraMax! I would like to order:
-Product: ${p.name}
-Price: ₹${p.price}
-Size: ${size}
-Please confirm availability and delivery details.`;
-window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank');
+document.getElementById('menuButton').addEventListener('click',()=>{
+  nav.classList.toggle('open');
 });
-});
-};
 
-async function loadProducts(){
-const {data,error}=await supabase.from('products').select('id,name,description,price,image_url,sizes,in_stock').order('created_at',{ascending:false});
-if(error){
-statusArea.textContent='Could not load products. Please try again later.';
-console.error(error);
-return;
-}
-allProducts=data||[];
-statusArea.textContent=allProducts.length?'':'No products available yet.';
-renderProducts();
-}
+nav.querySelectorAll('a').forEach(link=>{
+  link.addEventListener('click',()
 
-document.getElementById('year').textContent=new Date().getFullYear();
-loadProducts();
-</script>
-</body>
-</html>
 
+
+
+
+
+	
