@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuraMax Admin</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;padding:25px;
+}
+.container{max-width:550px;margin:35px auto}
+h1{color:#d6ad55;text-align:center;letter-spacing:3px}
+.card{
+ background:#171717;padding:25px;
+ border:1px solid #393020;border-radius:10px;
+ margin-top:22px;
+}
+input,textarea,select{
+ width:100%;padding:13px;margin:9px 0;
+ background:#080808;color:white;
+ border:1px solid #555;border-radius:5px;
+}
+button{
+ width:100%;padding:14px;margin-top:12px;
+ background:#d6ad55;color:black;
+ border:0;border-radius:5px;font-weight:bold;
+ cursor:pointer;
+}
+.hidden{display:none}
+#status{color:#d6ad55;text-align:center;margin-top:15px}
+label{color:#ddd;font-size:14px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AURAMAX ADMIN</h1>
+
+<div class="card" id="login">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">LOGIN</button>
+</div>
+
+<div class="card hidden" id="dashboard">
+<h2>Add New Shoe</h2>
+
+<label>Shoe photo</label>
+<input id="photo" type="file" accept="image/*">
+
+<label>Product name</label>
+<input id="name" placeholder="Shoe name">
+
+<label>Description</label>
+<textarea id="description" placeholder="Description"></textarea>
+
+<label>Price (₹)</label>
+<input id="price" type="number" min="1" placeholder="Enter price">
+
+<label>Available sizes (comma separated)</label>
+<input id="sizes" placeholder="UK 6, UK 7, UK 8">
+
+<label>Stock</label>
+<select id="stock">
+<option value="true">In stock</option>
+<option value="false">Out of stock</option>
+</select>
+
+<button id="saveBtn">UPLOAD & SAVE PRODUCT</button>
+<button id="logoutBtn">LOG OUT</button>
+</div>
+
+<p id="status"></p>
+</div>
+
+<script type="module">
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+const supabase = createClient(
+'https://jtpjdnuuqaolzridbshu.supabase.co',
+'sb_publishable_nIiHhtm0CMR2RXff_Tf9Tg_1Eq8LfNp'
+);
+
+const $ = id => document.getElementById(id);
+const status = $('status');
+
+async function checkLogin(){
+ const {data:{session}} = await supabase.auth.getSession();
+ $('login').classList.toggle('hidden',!!session);
+ $('dashboard').classList.toggle('hidden',!session);
+}
+
+$('loginBtn').onclick = async () => {
+ status.textContent = 'Logging in...';
+
+ const {error} = await supabase.auth.signInWithPassword({
+  email:$('email').value.trim(),
+  password:$('password').value
+ });
+
+ if(error){
+  status.textContent = error.message;
+  return;
+ }
+
+ status.textContent = 'Login successful!';
+ await checkLogin();
+};
+
+$('saveBtn').onclick = async () => {
+ const file = $('photo').files[0];
+ const name = $('name').value.trim();
+ const price = Number($('price').value);
+ const description = $('description').value.trim();
+ const sizes = $('sizes').value.split(',')
+  .map(s=>s.trim()).filter(Boolean);
+ const in_stock = $('stock').value === 'true';
+
+ if(!file || !name || !price || price <= 0 || !sizes.length){
+  status.textContent = 'Enter photo, name, valid price and sizes.';
+  return;
+ }
+
+ if(!file.type.startsWith('image/')){
+  status.textContent = 'Please select an image.';
+  return;
+ }
+
+ const {data:{session}} = await supabase.auth.getSession();
+ if(!session){
+  status.textContent = 'Please login again.';
+  await checkLogin();
+  return;
+ }
+
+ $('saveBtn').disabled = true;
+ status.textContent = 'Uploading photo...';
+
+ const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+ const path = Date.now() + '-' + safeName;
+
+ const {error:uploadError} = await supabase.storage
+  .from('product-images')
+  .upload(path,file,{upsert:false});
+
+ if(uploadError){
+  status.textContent = 'Photo upload failed: ' + uploadError.message;
+  $('saveBtn').disabled = false;
+  return;
+ }
+
+ const {data:{publicUrl}} = supabase.storage
+  .from('product-images')
+  .getPublicUrl(path);
+
+ status.textContent = 'Saving product...';
+
+ const {error} = await supabase.from('products').insert({
+  name,
+  description,
+  price,
+  image_url:publicUrl,
+  sizes,
+  in_stock
+ });
+
+ if(error){
+  status.textContent = 'Product save failed: ' + error.message;
+ }else{
+  status.textContent = 'Product added successfully!';
+  $('photo').value = '';
+  $('name').value = '';
+  $('description').value = '';
+  $('price').value = '';
+  $('sizes').value = '';
+  $('stock').value = 'true';
+ }
+
+ $('saveBtn').disabled = false;
+};
+
+$('logoutBtn').onclick = async () => {
+ await supabase.auth.signOut();
+ status.textContent = 'Logged out.';
+ await checkLogin();
+};
+
+supabase.auth.onAuthStateChange(() => checkLogin());
+checkLogin();
+</script>
+</body>
+</html>
