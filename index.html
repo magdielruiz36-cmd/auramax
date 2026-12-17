@@ -905,6 +905,78 @@ header .gold {
   animation: liquidGold 4s linear infinite;
 }
 }
+
+.sneaker-3d-section {
+  position: relative;
+  min-height: 520px;
+  padding: 50px 15px;
+  background:
+    radial-gradient(ellipse at center,
+    rgba(184,134,11,.18), transparent 65%),
+    #080808;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+.sneaker-3d-text h2 {
+  font-size: clamp(28px, 5vw, 48px);
+  margin: 15px 0;
+  letter-spacing: 3px;
+}
+
+.sneaker-3d-text h2 span,
+.gold-label,
+.rotate-caption {
+  color: #d4af37;
+}
+
+.gold-label {
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.sneaker-3d-text p {
+  color: #aaa;
+}
+
+#sneaker3d {
+  width: 100%;
+  max-width: 700px;
+  height: 350px;
+  margin: auto;
+  position: relative;
+}
+
+#sneaker3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.loading-3d {
+  color: #d4af37;
+  padding-top: 130px;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.rotate-caption {
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+@media(max-width:600px) {
+  .sneaker-3d-section {
+    min-height: 450px;
+  }
+
+  #sneaker3d {
+    height: 280px;
+  }
+}
+
 </style>
 </head>
 
@@ -962,7 +1034,31 @@ header .gold {
 </div>
 
 </section>
+<section class="sneaker-3d-section">
 
+  <div class="sneaker-3d-text">
+    <span class="gold-label">
+      A NEW LEVEL OF STYLE
+    </span>
+
+    <h2>STEP INTO THE <span>FUTURE</span></h2>
+
+    <p>
+      Experience premium sneakers with AuraMax.
+    </p>
+  </div>
+
+  <div id="sneaker3d">
+    <div class="loading-3d">
+      LOADING 3D EXPERIENCE...
+    </div>
+  </div>
+
+  <div class="rotate-caption">
+    360° PREMIUM EXPERIENCE
+  </div>
+
+</section>
 <!-- MARQUEE -->
 
 <div class="marquee">
@@ -1153,6 +1249,8 @@ Loading sneakers...
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
 const SUPABASE_URL='https://jtpjdnuuqaolzridbshu.supabase.co';
 
 const SUPABASE_KEY='sb_publishable_nIiHhtm0CMR2RXff_Tf9Tg_1Eq8LfNp';
@@ -1196,10 +1294,163 @@ document.getElementById('menuButton').addEventListener('click',()=>{
 });
 
 nav.querySelectorAll('a').forEach(link=>{
-  link.addEventListener('click',()
+  link.addEventListener('click',()=>{
+    nav.classList.remove('open');
+  });
+});
 
 
 
+
+
+
+/* AURAMAX 3D SNEAKER ANIMATION */
+
+const container = document.getElementById('sneaker3d');
+console.log("AURAMAX 3D STARTED");
+if (container) {
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(
+    40,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    100
+  );
+
+  camera.position.set(4, 2.5, 7);
+  camera.lookAt(0, 0.6, 0);
+
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  container.innerHTML = '';
+  container.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+  const light = new THREE.PointLight(0xffc94a, 35);
+  light.position.set(2, 4, 4);
+  scene.add(light);
+
+  const shoe = new THREE.Group();
+  scene.add(shoe);
+
+  const gold = new THREE.MeshStandardMaterial({
+    color: 0xd4af37,
+    metalness: 0.65,
+    roughness: 0.3
+  });
+
+  const black = new THREE.MeshStandardMaterial({
+    color: 0x171717,
+    metalness: 0.35,
+    roughness: 0.38
+  });
+
+  const white = new THREE.MeshStandardMaterial({
+    color: 0xffffff
+  });
+
+  function makePart(points, depth, material) {
+    const shape = new THREE.Shape();
+    shape.moveTo(points[0][0], points[0][1]);
+
+    for (let i = 1; i < points.length; i++) {
+      shape.lineTo(points[i][0], points[i][1]);
+    }
+
+    shape.closePath();
+
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+      depth: depth,
+      bevelEnabled: true,
+      bevelSegments: 3,
+      bevelSize: 0.06,
+      bevelThickness: 0.06
+    });
+
+    geometry.translate(0, 0, -depth / 2);
+    shoe.add(new THREE.Mesh(geometry, material));
+  }
+
+  makePart([
+    [-2.2,0.15],[-1.9,0.08],[-1.2,0.05],
+    [0.2,0.06],[1.6,0.08],[2.1,0.2],
+    [2.25,0.35],[2.1,0.43],[1.4,0.38],
+    [-1.5,0.4],[-2.1,0.34]
+  ], 0.95, gold);
+
+  makePart([
+    [-1.95,0.38],[-1.8,0.8],[-1.55,1.2],
+    [-1.05,1.38],[-0.55,1.25],[0.1,0.85],
+    [0.8,0.63],[1.65,0.55],[2.12,0.42],
+    [1.8,0.32],[-1.5,0.32]
+  ], 0.85, black);
+
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-1.5,0.65,0.47),
+    new THREE.Vector3(-0.9,0.83,0.48),
+    new THREE.Vector3(-0.2,0.72,0.48),
+    new THREE.Vector3(0.5,0.5,0.48),
+    new THREE.Vector3(1.1,0.48,0.48)
+  ]);
+
+  shoe.add(new THREE.Mesh(
+    new THREE.TubeGeometry(curve, 50, 0.045, 8, false),
+    gold
+  ));
+
+  for (let i = 0; i < 5; i++) {
+    const lace = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.025,0.025,0.62,12),
+      white
+    );
+
+    lace.position.set(-0.85+i*0.22,1.02-i*0.075,0.1);
+    lace.rotation.z = Math.PI/2.7;
+    shoe.add(lace);
+  }
+
+  shoe.rotation.z = -0.08;
+  shoe.scale.set(1.05,1.05,1.05);
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    const t = clock.getElapsedTime();
+
+    shoe.rotation.y = Math.sin(t*0.45)*0.9;
+    shoe.position.y = Math.sin(t*1.5)*0.08;
+
+    renderer.render(scene,camera);
+  }
+
+  animate();
+
+  const observer = new ResizeObserver(() => {
+    camera.aspect = container.clientWidth/container.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(container.clientWidth,container.clientHeight);
+  });
+
+  observer.observe(container);
+}
+</script>
+
+
+
+</body>
+</html>
 
 
 
